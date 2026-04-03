@@ -1,3 +1,20 @@
 <Solution>
+  <Folder Name="/BuildItems/">
+    <File Path="BuildItems/AssemblyInfo.Build.props" />
+    <File Path="BuildItems/NuGetPack.Build.props" />
+    <File Path="BuildItems/Trimming.Build.props" />
+  </Folder>
+  <Folder Name="/Configurations/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+  </Folder>
+  <Folder Name="/RepositoryItems/">
+    <File Path="LICENSE.txt" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/SolutionItems/">
+    <File Path="FunctionEx.snk" />
+  </Folder>
   <Project Path="XNetEx.Functions/XNetEx.Functions.csproj" />
+  <Project Path="XNetEx.Functions.UnitTests/XNetEx.Functions.UnitTests.csproj" />
 </Solution>

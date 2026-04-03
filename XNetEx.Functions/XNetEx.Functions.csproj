@@ -1,9 +1,97 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <TargetFrameworks>net461;net472;net6.0;net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>$(TargetFrameworks);netstandard2.0;netstandard2.1</TargetFrameworks>
+    <RootNamespace>XNetEx.Functions</RootNamespace>
+    <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
   </PropertyGroup>
+
+  <Import Project="..\BuildItems\AssemblyInfo.Build.props" />
+  <PropertyGroup>
+    <AssemblyTitle>$(Product) Library</AssemblyTitle>
+  </PropertyGroup>
+
+  <Import Project="..\BuildItems\NuGetPack.Build.props" />
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <PackageTags>csharp extensions functional functional-programming</PackageTags>
+    <Description>Provides function operator extensions for .NET platform.</Description>
+  </PropertyGroup>
+
+  <Import Project="..\BuildItems\Trimming.Build.props" />
+
+  <ItemGroup>
+    <Compile Include="..\SharedItems\Common\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="FunctionConvert.Ignore.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FunctionConvert.Ignore.tt</DependentUpon>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="FunctionComposition.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>FunctionComposition.cs</LastGenOutput>
+    </None>
+    <Compile Update="FunctionComposition.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FunctionComposition.tt</DependentUpon>
+    </Compile>
+    <Compile Update="FunctionConvert.Discard.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FunctionConvert.Discard.tt</DependentUpon>
+    </Compile>
+    <Compile Update="FunctionConvert.Ignore.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FunctionConvert.Ignore.tt</DependentUpon>
+    </Compile>
+    <None Update="FunctionConvert.Ignore.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>FunctionConvert.Ignore.cs</LastGenOutput>
+    </None>
+    <None Update="PartialApplication.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>PartialApplication.cs</LastGenOutput>
+    </None>
+    <Compile Update="PartialApplication.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PartialApplication.tt</DependentUpon>
+    </Compile>
+    <None Update="PipelineOperators.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>PipelineOperators.cs</LastGenOutput>
+    </None>
+    <Compile Update="PipelineOperators.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PipelineOperators.tt</DependentUpon>
+    </Compile>
+    <None Update="PlaceholderApplication.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>PlaceholderApplication.cs</LastGenOutput>
+    </None>
+    <Compile Update="PlaceholderApplication.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PlaceholderApplication.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <Import Project="..\BuildItems\RefValueTuple.Build.props" />
 
 </Project>

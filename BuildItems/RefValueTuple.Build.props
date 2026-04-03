@@ -1,0 +1,17 @@
+<Project>
+
+  <PropertyGroup Condition="
+    '$([MSBuild]::GetTargetFrameworkIdentifier($(TargetFramework)))'=='.NETFramework' And
+    !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)','net47'))
+  ">
+    <DefineConstants>$(DefineConstants);VALUE_TUPLE;VALUE_TUPLE_EXTERNAL</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="
+    '$([MSBuild]::GetTargetFrameworkIdentifier($(TargetFramework)))'=='.NETFramework' And
+    !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)','net47'))
+  ">
+    <PackageReference Include="System.ValueTuple" Version="4.4.0" />
+  </ItemGroup>
+
+</Project>

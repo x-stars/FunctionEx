@@ -1,0 +1,40 @@
+﻿<#@ template debug="false" hostspecific="false" language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ output extension=".cs" #>
+<#
+const int funcArgLimit = 16;
+#>
+using System;
+
+namespace XNetEx.Functions;
+
+public static partial class FunctionConvert
+{
+<#
+for (int funcArgCount = 0; funcArgCount <= funcArgLimit; funcArgCount++)
+{
+    var typeParams = Enumerable.Range(1, funcArgCount)
+        .Select(argIndex => $"T{argIndex}");
+    var argParams = Enumerable.Range(1, funcArgCount)
+        .Select(argIndex => $"arg{argIndex}");
+    var funcTypeParams = typeParams.Append($"TR");
+    var actionTypeParamList = typeParams.Any() ? $"<{string.Join(", ", typeParams)}>" : "";
+#>
+    public static Action<#= actionTypeParamList #>
+        ToAction<<#= string.Join(", ", funcTypeParams) #>>(
+            this Func<<#= string.Join(", ", funcTypeParams) #>> func)
+    {
+        return (<#= string.Join(", ", argParams) #>) =>
+            func.Invoke(<#= string.Join(", ", argParams) #>);
+    }
+<#
+    if (funcArgCount != funcArgLimit)
+    {
+#>
+
+<#
+    }
+}
+#>
+}

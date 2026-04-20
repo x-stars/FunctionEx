@@ -5,6 +5,42 @@ namespace XNetEx.Functions;
 public static class FunctionComposition
 {
     public static Action<T1>
+        Compose<TM, T1>(
+            this Action<TM, T1> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1);
+    }
+
+    public static Func<T1, TR>
+        Compose<TM, T1, TR>(
+            this Func<TM, T1, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1);
+    }
+
+    public static Action<T1>
+        Then<TM, T1>(
+            this Func<TM> innerFunc,
+            Action<TM, T1> outerAction)
+    {
+        return (arg1) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1);
+    }
+
+    public static Func<T1, TR>
+        Then<TM, T1, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, TR> outerFunc)
+    {
+        return (arg1) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1);
+    }
+
+    public static Action<T1>
         Compose<T1, TM>(
             this Action<TM> outerAction,
             Func<T1, TM> innerFunc)
@@ -38,6 +74,42 @@ public static class FunctionComposition
     {
         return (arg1) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1));
+    }
+
+    public static Action<T1, T2>
+        Compose<TM, T1, T2>(
+            this Action<TM, T1, T2> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2);
+    }
+
+    public static Func<T1, T2, TR>
+        Compose<TM, T1, T2, TR>(
+            this Func<TM, T1, T2, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2);
+    }
+
+    public static Action<T1, T2>
+        Then<TM, T1, T2>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2> outerAction)
+    {
+        return (arg1, arg2) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2);
+    }
+
+    public static Func<T1, T2, TR>
+        Then<TM, T1, T2, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, TR> outerFunc)
+    {
+        return (arg1, arg2) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2);
     }
 
     public static Action<T1, T2>
@@ -110,6 +182,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2));
+    }
+
+    public static Action<T1, T2, T3>
+        Compose<TM, T1, T2, T3>(
+            this Action<TM, T1, T2, T3> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3);
+    }
+
+    public static Func<T1, T2, T3, TR>
+        Compose<TM, T1, T2, T3, TR>(
+            this Func<TM, T1, T2, T3, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3);
+    }
+
+    public static Action<T1, T2, T3>
+        Then<TM, T1, T2, T3>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3> outerAction)
+    {
+        return (arg1, arg2, arg3) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3);
+    }
+
+    public static Func<T1, T2, T3, TR>
+        Then<TM, T1, T2, T3, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3);
     }
 
     public static Action<T1, T2, T3>
@@ -218,6 +326,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3));
+    }
+
+    public static Action<T1, T2, T3, T4>
+        Compose<TM, T1, T2, T3, T4>(
+            this Action<TM, T1, T2, T3, T4> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4);
+    }
+
+    public static Func<T1, T2, T3, T4, TR>
+        Compose<TM, T1, T2, T3, T4, TR>(
+            this Func<TM, T1, T2, T3, T4, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4);
+    }
+
+    public static Action<T1, T2, T3, T4>
+        Then<TM, T1, T2, T3, T4>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4);
+    }
+
+    public static Func<T1, T2, T3, T4, TR>
+        Then<TM, T1, T2, T3, T4, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4);
     }
 
     public static Action<T1, T2, T3, T4>
@@ -362,6 +506,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4));
+    }
+
+    public static Action<T1, T2, T3, T4, T5>
+        Compose<TM, T1, T2, T3, T4, T5>(
+            this Action<TM, T1, T2, T3, T4, T5> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, TR>
+        Compose<TM, T1, T2, T3, T4, T5, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5);
+    }
+
+    public static Action<T1, T2, T3, T4, T5>
+        Then<TM, T1, T2, T3, T4, T5>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, TR>
+        Then<TM, T1, T2, T3, T4, T5, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5);
     }
 
     public static Action<T1, T2, T3, T4, T5>
@@ -542,6 +722,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6>
+        Compose<TM, T1, T2, T3, T4, T5, T6>(
+            this Action<TM, T1, T2, T3, T4, T5, T6> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6>
+        Then<TM, T1, T2, T3, T4, T5, T6>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6>
@@ -758,6 +974,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7>
@@ -1010,6 +1262,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8>
@@ -1298,6 +1586,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9>
@@ -1622,6 +1946,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -1982,6 +2342,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
@@ -2378,6 +2774,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>
@@ -2810,6 +3242,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>
@@ -3278,6 +3746,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>
@@ -3782,6 +4286,42 @@ public static class FunctionComposition
     {
         return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14) =>
             outerFunc.Invoke(innerFunc.Invoke(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14));
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> outerAction,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TR>
+        Compose<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TR>(
+            this Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TR> outerFunc,
+            Func<TM> innerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15);
+    }
+
+    public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this Func<TM> innerFunc,
+            Action<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> outerAction)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15) =>
+            outerAction.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15);
+    }
+
+    public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TR>
+        Then<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TR>(
+            this Func<TM> innerFunc,
+            Func<TM, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TR> outerFunc)
+    {
+        return (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15) =>
+            outerFunc.Invoke(innerFunc.Invoke(), arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15);
     }
 
     public static Action<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>

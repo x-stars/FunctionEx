@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Authors>XstarS</Authors>
     <Company>XstarS</Company>
-    <Version>0.8.0</Version>
+    <Version>0.8.1</Version>
     <Product>XstarS .NET Function Operators</Product>
     <AssemblyTitle>$(AssemblyName)</AssemblyTitle>
     <Copyright>Copyright © $(Company) 2026</Copyright>
